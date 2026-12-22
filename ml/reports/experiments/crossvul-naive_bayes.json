@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "id": "crossvul-naive_bayes",
+  "name": "Complement Naive Bayes (binary)",
+  "family": "Classical ML",
+  "created_at": "2026-09-24T06:56:44.193021+00:00",
+  "dataset": {
+    "fingerprint": "e7734382887ac31ef1dd27a27d144e277c1b569df88d04e76ab94d8aaad9d19c",
+    "total_records": 1444,
+    "group_count": 339,
+    "splits": {
+      "train": 998,
+      "validation": 162,
+      "test": 284
+    },
+    "labels": {
+      "VULNERABLE": 722,
+      "SAFE": 722
+    },
+    "languages": {
+      "python": 540,
+      "javascript": 824,
+      "typescript": 80
+    },
+    "sources": [
+      "CrossVul changed hunk"
+    ],
+    "licenses": [
+      "Not stated on Zenodo record"
+    ],
+    "fixture_only": false,
+    "median_characters": 186.0
+  },
+  "seed": 42,
+  "validation_macro_f1": 0.6142706584956478,
+  "selected_parameters": {
+    "parameter": "alpha",
+    "value": 1.0,
+    "validation_macro_f1": 0.6142706584956478,
+    "label_order": [
+      "SAFE",
+      "VULNERABLE"
+    ]
+  },
+  "trials": [
+    {
+      "parameter": "alpha",
+      "value": 0.1,
+      "validation_macro_f1": 0.6046972700930303
+    },
+    {
+      "parameter": "alpha",
+      "value": 1.0,
+      "validation_macro_f1": 0.6142706584956478
+    }
+  ],
+  "test_metrics": {
+    "accuracy": 0.573943661971831,
+    "macro_precision": 0.5830409356725146,
+    "macro_recall": 0.573943661971831,
+    "macro_f1": 0.561946282203271,
+    "per_class": {
+      "SAFE": {
+        "precision": 0.5555555555555556,
+        "recall": 0.7394366197183099,
+        "f1-score": 0.6344410876132931,
+        "support": 142.0
+      },
+      "VULNERABLE": {
+        "precision": 0.6105263157894737,
+        "recall": 0.4084507042253521,
+        "f1-score": 0.48945147679324896,
+        "support": 142.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        105,
+        37
+      ],
+      [
+        84,
+        58
+      ]
+    ],
+    "label_order": [
+      "SAFE",
+      "VULNERABLE"
+    ],
+    "binary": {
+      "SAFE": {
+        "precision": 0.5555555555555556,
+        "recall": 0.7394366197183099,
+        "f1-score": 0.6344410876132931,
+        "support": 142.0
+      },
+      "VULNERABLE": {
+        "precision": 0.6105263157894737,
+        "recall": 0.4084507042253521,
+        "f1-score": 0.48945147679324896,
+        "support": 142.0
+      },
+      "accuracy": 0.573943661971831,
+      "macro avg": {
+        "precision": 0.5830409356725146,
+        "recall": 0.573943661971831,
+        "f1-score": 0.561946282203271,
+        "support": 284.0
+      },
+      "weighted avg": {
+        "precision": 0.5830409356725147,
+        "recall": 0.573943661971831,
+        "f1-score": 0.561946282203271,
+        "support": 284.0
+      }
+    },
+    "false_positive_rate": 0.2605633802816901,
+    "sample_count": 284
+  },
+  "training_seconds": 0.6577328749699518,
+  "model_size_bytes": 1471249,
+  "mean_latency_ms": 0.7261533175782026,
+  "p95_latency_ms": 1.0034025646746159,
+  "errors": [
+    {
+      "sample_id": "crossvul:bad_49_0:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "return archive_name\n\ndef _call_external_zip(base_dir, zip_filename, verbose=False, dry_run=False):\n    # XXX see if we want to keep an external call here\n    if verbose:"
+    },
+    {
+      "sample_id": "crossvul:bad_116_0:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "local = os.path.join(local_repo_path, remote)\n                if not (os.path.exists(local) and my.verifyPkg(local, pkg, False)):\n                    print urljoin(pkg.repo.urls[0], pkg.relativepath)\n            continue"
+    },
+    {
+      "sample_id": "crossvul:bad_223_1:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "var undoButton = $('<span class=\"undo-remove-tag\"><a href=\"#\">Undo</a></span>').appendTo(tagLi);\n        var deleteButton = $('<span class=\"remove-tag\"><a href=\"#\">Remove</a></span>').appendTo(tagLi);\n        $('<span></span>', {'class': 'tag', 'text': tag}).appendTo(tagLi);\n\n        if($('#all-tags-list').length != 0) {"
+    },
+    {
+      "sample_id": "crossvul:bad_334_2:VULNERABLE",
+      "language": "javascript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "$scope.addTeam = function() {\n    var teamName = $scope.formValues.Name;\n    var leaderIds = [];\n    angular.forEach($scope.formValues.Leaders, function(user) {"
+    },
+    {
+      "sample_id": "crossvul:bad_407_0:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "url = prepared_request.url\n\n        if 'Authorization' in headers:\n            # If we get redirected to a new host, we should strip out any\n            # authentication headers."
+    },
+    {
+      "sample_id": "crossvul:bad_554_2:VULNERABLE",
+      "language": "javascript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "* Directory:\n *\n * Serve directory listings with the given `root` path.\n *\n * Options:\n *\n *  - `hidden` display hidden (dot) files. Defaults to false.\n *  - `icons`  display icons. Defaults to false.\n *  - `filter` Apply this filter function to files. Defaults to false.\n *  - `template` Optional path to html template. Defaults to a built-in template.\n *    The following tokens are replaced:\n *      - `{directory}` with the name of the directory.\n *      - `{files}` with the HTML of an unordered list of file links.\n *      - `{linked-path}` with the HTML of a link to the directory.\n *      - `{style}` with the built-in CSS and embedded images.\n *\n * @param {String} root"
+    },
+    {
+      "sample_id": "crossvul:bad_554_2:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "* Directory:\n *\n * See [serve-index](https://github.com/expressjs/serve-index)\n *\n * @param {String} root"
+    },
+    {
+      "sample_id": "crossvul:bad_563_0:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "var cleanUrl = function(url) { \n\turl = decodeURIComponent(url);\n\twhile(url.indexOf('..') >= 0) { url = url.replace('..', ''); }\n\treturn url;\n};"
+    },
+    {
+      "sample_id": "crossvul:bad_663_0:SAFE",
+      "language": "python",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "if isinstance(node.func, ast.Name):\n            if node.func.id == 'ObjectId':\n                try:\n                    self.current_value = ObjectId(node.args[0].s)\n                except:\n                    pass\n            elif node.func.id == 'datetime':\n                values = []"
+    },
+    {
+      "sample_id": "crossvul:bad_708_0:VULNERABLE",
+      "language": "javascript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "var exec = require(\"child_process\").exec;\nvar fs = require(\"fs\");\nvar flag = process.argv[2] || \"--exists\";\n\n// Normally |pkg-config opencv ...| could report either OpenCV 2.x or OpenCV 3.y"
+    },
+    {
+      "sample_id": "crossvul:bad_743_1:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "for c in '/?#@:':\n        if c in netloc2:\n            raise ValueError(\"netloc '\" + netloc + \"' contains invalid \" +\n                             \"characters under NFKC normalization\")\n\ndef urlsplit(url, scheme='', allow_fragments=True):"
+    },
+    {
+      "sample_id": "crossvul:bad_778_0:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "if (stderr) { return cb(new Error(stderr)); }\n\n      return cb(null, module.exports.parse(path, stdout, opts));\n  });\n}"
+    },
+    {
+      "sample_id": "crossvul:bad_780_0:VULNERABLE",
+      "language": "javascript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "key = parseKey(keys[i], obj)\n    if (obj && typeof obj === 'object' && key in obj) {\n      if (i === (keys.length - 1)) {\n        if (remove) {\n          val = obj[key]"
+    },
+    {
+      "sample_id": "crossvul:bad_783_0:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "function fetch() {\n\t\tvar cmd = ['git', 'fetch', 'file://' + path.resolve(self.repoDir, repo.organization, repo.name), encodeURIComponent(repo.branch)].join(' ');\n\n\t\tchild.exec(cmd, {"
+    },
+    {
+      "sample_id": "crossvul:bad_802_0:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "allSubstitutions[k+\"_forurl\"] = urllib.quote(v)\n\n        mailString = open(mailTemplateFile).read() % allSubstitutions\n        rawFrom = email.utils.parseaddr(mailFrom)[1]\n        rawTo = email.utils.parseaddr(mailTo)[1]\n        if rawFrom == '' or rawTo == '':\n            logger.info(\"Couldn't parse from / to address %s / %s\", mailFrom, mailTo)\n            raise EmailAddressException()"
+    },
+    {
+      "sample_id": "crossvul:bad_872_0:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "@type persistent: L{bool}\n        \"\"\"\n        self.method = method\n        self.uri = uri\n        self.headers = headers\n        self.bodyProducer = bodyProducer"
+    },
+    {
+      "sample_id": "crossvul:bad_872_1:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "self.headers.setdefault(b\"connection\", b\"close\")\n        self.postdata = postdata\n        self.method = method\n\n        self.setURL(url)"
+    },
+    {
+      "sample_id": "crossvul:bad_911_0:VULNERABLE",
+      "language": "javascript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "// if it's a type change, then we need to clobber or error.\n    // if it's not a type change, then let the impl take care of it.\n    if (currentType !== self.type) {\n      return rimraf(self._path, function (er) {\n        if (er) return self.error(er)"
+    },
+    {
+      "sample_id": "crossvul:bad_964_3:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "id: i+1,\n          data: [\n            func_mapping.hasOwnProperty(item[0]) ? func_mapping[item[0]] : antSword.noxss(item[0]),\n            parseInt(item[1]) === 1 ? \"\u221a\" : \"\u00d7\",\n          ],"
+    },
+    {
+      "sample_id": "crossvul:bad_964_4:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "items.push({\n        id: `conn::${_}`,\n        text: antSword.noxss(`${conf[_]['type']}:\\/\\/${conf[_]['user']}@${conf[_]['host']}`),\n        im0: this.manager.list.imgs[0],\n        im1: this.manager.list.imgs[0],"
+    },
+    {
+      "sample_id": "crossvul:bad_1065_1:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "self.pos += 1\n        self.gotonext()\n        return EMPTYSTRING.join(aslist) + self.getdomain()\n\n    def getdomain(self):"
+    },
+    {
+      "sample_id": "crossvul:bad_1105_2:VULNERABLE",
+      "language": "typescript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "import * as crypto from 'crypto';\n\nexport class Crypto {"
+    },
+    {
+      "sample_id": "crossvul:bad_1105_4:SAFE",
+      "language": "typescript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "import { Script } from \"./script\";\n\nimport Big from \"big.js\";"
+    },
+    {
+      "sample_id": "crossvul:bad_1376_3:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "def skip(self, type):\n        if type == TType.STOP:\n            return\n        elif type == TType.BOOL:\n            self.readBool()\n        elif type == TType.BYTE:"
+    },
+    {
+      "sample_id": "crossvul:bad_1376_3:SAFE",
+      "language": "python",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "def skip(self, type):\n        if type == TType.BOOL:\n            self.readBool()\n        elif type == TType.BYTE:"
+    },
+    {
+      "sample_id": "crossvul:bad_1393_0:VULNERABLE",
+      "language": "javascript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "}\n\nfunction isSymlink(entry) {\n    return entry.type === 'SymbolicLink';\n}"
+    },
+    {
+      "sample_id": "crossvul:bad_1456_0:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "'org_id': org_id}\n    # yum repo has epoch=\"0\" not only when epoch is \"0\" but also if it's NULL\n    if pkg[3] == '0' or pkg[3] == '':\n        epochStatement = \"(epoch is null or epoch = :epoch)\"\n    else:"
+    },
+    {
+      "sample_id": "crossvul:bad_1518_0:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "pass\n\n            extract_cookies_to_jar(prepared_request._cookies, prepared_request, resp.raw)\n            prepared_request._cookies.update(self.cookies)\n            prepared_request.prepare_cookies(prepared_request._cookies)"
+    },
+    {
+      "sample_id": "crossvul:bad_1644_0:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "HTTPError = web.HTTPError\n\nclass FileFindHandler(web.StaticFileHandler):\n    \"\"\"subclass of StaticFileHandler for serving files from a search path\"\"\""
+    },
+    {
+      "sample_id": "crossvul:bad_1644_1:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "from tornado import web\n\nfrom ...base.handlers import IPythonHandler\n\n#-----------------------------------------------------------------------------"
+    },
+    {
+      "sample_id": "crossvul:bad_1644_2:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "from IPython.utils.py3compat import PY3\nfrom ...base.handlers import IPythonHandler, json_errors\n\nclass ConfigHandler(IPythonHandler):"
+    },
+    {
+      "sample_id": "crossvul:bad_1644_3:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "from IPython.html.base.handlers import (\n    IPythonHandler, json_errors, path_regex,\n)"
+    },
+    {
+      "sample_id": "crossvul:bad_1644_4:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "from IPython.html.utils import url_path_join, url_escape\n\nfrom ...base.handlers import IPythonHandler, json_errors\nfrom ...base.zmqhandlers import AuthenticatedZMQStreamHandler, deserialize_binary_message"
+    },
+    {
+      "sample_id": "crossvul:bad_1644_6:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "from tornado import web\n\nfrom ...base.handlers import IPythonHandler, json_errors\nfrom ...utils import url_path_join"
+    },
+    {
+      "sample_id": "crossvul:bad_1644_7:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "from tornado import web\n\nfrom ...base.handlers import IPythonHandler, json_errors\n\nclass NbconvertRootHandler(IPythonHandler):"
+    },
+    {
+      "sample_id": "crossvul:bad_1644_8:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "from tornado import gen, web\n\nfrom ...base.handlers import IPythonHandler, json_errors\nfrom . import csp_report_uri"
+    },
+    {
+      "sample_id": "crossvul:bad_1644_9:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "from tornado import web\n\nfrom ...base.handlers import IPythonHandler, json_errors\nfrom IPython.utils.jsonutil import date_default\nfrom IPython.html.utils import url_path_join, url_escape"
+    },
+    {
+      "sample_id": "crossvul:bad_1644_10:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "import json\nfrom tornado import web, gen\nfrom ..base.handlers import IPythonHandler, json_errors\nfrom ..utils import url_path_join"
+    },
+    {
+      "sample_id": "crossvul:bad_1777_0:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "# make sure nobody tries to escape from basedir\n        for f in filelist:\n            if '/../' in f:\n                return 'invalid_file'\n        # make sure all files are smaller than maximum download size"
+    },
+    {
+      "sample_id": "crossvul:bad_1977_0:VULNERABLE",
+      "language": "javascript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "tdWrap(uiLink(\"session/\" + session.id, session.id)) +\n        tdWrap(appIdLink(session)) +\n        tdWrap(session.name) +\n        tdWrap(session.owner) +\n        tdWrap(session.proxyUser) +"
+    },
+    {
+      "sample_id": "crossvul:bad_1990_1:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "console.log(`found these files: ${list}`);\n\n  await client.mkdir(\"test directory\");\n  console.log(`created test directory on samba share at ${client.address}`);"
+    },
+    {
+      "sample_id": "crossvul:bad_2009_0:VULNERABLE",
+      "language": "javascript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "encryption                         : this.constructor.settings_get('LDAP_ENCRYPTION'),\n      ca_cert                            : this.constructor.settings_get('LDAP_CA_CERT'),\n      reject_unauthorized                : this.constructor.settings_get('LDAP_REJECT_UNAUTHORIZED') || false,\n      Authentication                     : this.constructor.settings_get('LDAP_AUTHENTIFICATION'),\n      Authentication_UserDN              : this.constructor.settings_get('LDAP_AUTHENTIFICATION_USERDN'),"
+    },
+    {
+      "sample_id": "crossvul:bad_2014_1:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "def __init__(self, directory=None, pattern='__jinja2_%s.cache'):\n        if directory is None:\n            directory = tempfile.gettempdir()\n        self.directory = directory\n        self.pattern = pattern"
+    },
+    {
+      "sample_id": "crossvul:bad_2084_1:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "def _dump(self, file=None, format=None):\n        import tempfile\n        if not file:\n            file = tempfile.mktemp()"
+    },
+    {
+      "sample_id": "crossvul:bad_2084_2:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "# Copy image data to temporary file\n        outfile = tempfile.mktemp()\n        o = open(outfile, \"wb\")\n        if encoding == \"raw\":\n            # To simplify access to the extracted file,"
+    },
+    {
+      "sample_id": "crossvul:bad_2084_3:VULNERABLE",
+      "language": "python",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "try:\n            self.im = Image.core.open_ppm(file)\n        finally:\n            try: os.unlink(file)"
+    },
+    {
+      "sample_id": "crossvul:bad_2084_3:SAFE",
+      "language": "python",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "try:\n            self.im = Image.core.open_ppm(path)\n        finally:\n            try: os.unlink(path)"
+    },
+    {
+      "sample_id": "crossvul:bad_2270_1:VULNERABLE",
+      "language": "javascript",
+      "actual": "VULNERABLE",
+      "predicted": "SAFE",
+      "code": "// join / normalize from optional root dir\n    path = normalize(join(root, path))\n    root = normalize(root)\n\n    // malicious path"
+    },
+    {
+      "sample_id": "crossvul:bad_2278_0:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "try {\n        eval('throw \"STOP\"; (function () { ' + src + '})()');\n        return;\n    }"
+    },
+    {
+      "sample_id": "crossvul:bad_2278_1:SAFE",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "VULNERABLE",
+      "code": "})();\nprocess.exit(1);\n(function () {"
+    }
+  ],
+  "feature_associations": [],
+  "training_history": []
+}

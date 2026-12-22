@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "id": "random_forest",
+  "name": "Random forest",
+  "family": "Classical ML",
+  "created_at": "2026-09-23T07:37:38.452026+00:00",
+  "dataset": {
+    "fingerprint": "9c848eb84f5c89a6b2c4af75da4fb0fbff93615035f7d40fde248ee93bae593b",
+    "total_records": 88,
+    "group_count": 44,
+    "splits": {
+      "train": 44,
+      "validation": 22,
+      "test": 22
+    },
+    "labels": {
+      "SQL_INJECTION": 4,
+      "SAFE": 44,
+      "XSS": 4,
+      "COMMAND_INJECTION": 4,
+      "PATH_TRAVERSAL": 4,
+      "HARDCODED_SECRET": 4,
+      "UNSAFE_EVAL": 4,
+      "UNSAFE_DESERIALIZATION": 4,
+      "WEAK_CRYPTOGRAPHY": 4,
+      "INSECURE_RANDOMNESS": 4,
+      "SSRF": 4,
+      "INSECURE_CONFIGURATION": 4
+    },
+    "languages": {
+      "python": 46,
+      "javascript": 24,
+      "typescript": 16,
+      "json": 2
+    },
+    "sources": [
+      "curated_pair"
+    ],
+    "licenses": [
+      "MIT"
+    ],
+    "fixture_only": true,
+    "median_characters": 40.0
+  },
+  "seed": 42,
+  "validation_macro_f1": 0.3888888888888889,
+  "selected_parameters": {
+    "parameter": "max_depth",
+    "value": 8,
+    "validation_macro_f1": 0.3888888888888889
+  },
+  "trials": [
+    {
+      "parameter": "max_depth",
+      "value": 8,
+      "validation_macro_f1": 0.3888888888888889
+    },
+    {
+      "parameter": "max_depth",
+      "value": null,
+      "validation_macro_f1": 0.3877923976608187
+    }
+  ],
+  "test_metrics": {
+    "accuracy": 0.5,
+    "macro_precision": 0.20833333333333334,
+    "macro_recall": 0.3106060606060606,
+    "macro_f1": 0.23852657004830916,
+    "per_class": {
+      "SAFE": {
+        "precision": 0.6666666666666666,
+        "recall": 0.7272727272727273,
+        "f1-score": 0.6956521739130435,
+        "support": 11.0
+      },
+      "SQL_INJECTION": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 1.0
+      },
+      "XSS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "COMMAND_INJECTION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "PATH_TRAVERSAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "HARDCODED_SECRET": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "UNSAFE_EVAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "UNSAFE_DESERIALIZATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "WEAK_CRYPTOGRAPHY": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "INSECURE_RANDOMNESS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "SSRF": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "INSECURE_CONFIGURATION": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.5,
+        "support": 1.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        8,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "label_order": [
+      "SAFE",
+      "SQL_INJECTION",
+      "XSS",
+      "COMMAND_INJECTION",
+      "PATH_TRAVERSAL",
+      "HARDCODED_SECRET",
+      "UNSAFE_EVAL",
+      "UNSAFE_DESERIALIZATION",
+      "WEAK_CRYPTOGRAPHY",
+      "INSECURE_RANDOMNESS",
+      "SSRF",
+      "INSECURE_CONFIGURATION"
+    ],
+    "binary": {
+      "SAFE": {
+        "precision": 0.6666666666666666,
+        "recall": 0.7272727272727273,
+        "f1-score": 0.6956521739130435,
+        "support": 11.0
+      },
+      "VULNERABLE": {
+        "precision": 0.7,
+        "recall": 0.6363636363636364,
+        "f1-score": 0.6666666666666666,
+        "support": 11.0
+      },
+      "accuracy": 0.6818181818181818,
+      "macro avg": {
+        "precision": 0.6833333333333333,
+        "recall": 0.6818181818181819,
+        "f1-score": 0.681159420289855,
+        "support": 22.0
+      },
+      "weighted avg": {
+        "precision": 0.6833333333333332,
+        "recall": 0.6818181818181818,
+        "f1-score": 0.6811594202898551,
+        "support": 22.0
+      }
+    },
+    "false_positive_rate": 0.2727272727272727,
+    "sample_count": 22
+  },
+  "training_seconds": 0.23137779103126377,
+  "model_size_bytes": 523349,
+  "mean_latency_ms": 5.323113545521417,
+  "p95_latency_ms": 5.754693388007581,
+  "errors": [
+    {
+      "sample_id": "sql_injection-2-safe",
+      "language": "typescript",
+      "actual": "SAFE",
+      "predicted": "SQL_INJECTION",
+      "code": "connection.execute(\"DELETE FROM subscribers WHERE email=?\", [req.body.email]);"
+    },
+    {
+      "sample_id": "xss-3-vulnerable",
+      "language": "javascript",
+      "actual": "XSS",
+      "predicted": "UNSAFE_EVAL",
+      "code": "document.write(location.hash);"
+    },
+    {
+      "sample_id": "xss-3-safe",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "UNSAFE_EVAL",
+      "code": "document.body.textContent = location.hash;"
+    },
+    {
+      "sample_id": "command_injection-1-vulnerable",
+      "language": "javascript",
+      "actual": "COMMAND_INJECTION",
+      "predicted": "SAFE",
+      "code": "const cmd = req.body.command;\nexec(cmd);"
+    },
+    {
+      "sample_id": "path_traversal-1-vulnerable",
+      "language": "javascript",
+      "actual": "PATH_TRAVERSAL",
+      "predicted": "COMMAND_INJECTION",
+      "code": "const file = req.query.file;\nreadFile(file, callback);"
+    },
+    {
+      "sample_id": "hardcoded_secret-1-vulnerable",
+      "language": "javascript",
+      "actual": "HARDCODED_SECRET",
+      "predicted": "SAFE",
+      "code": "const password = \"P@ssword7823\";"
+    },
+    {
+      "sample_id": "unsafe_eval-1-vulnerable",
+      "language": "javascript",
+      "actual": "UNSAFE_EVAL",
+      "predicted": "SAFE",
+      "code": "eval(req.body.script);"
+    },
+    {
+      "sample_id": "unsafe_deserialization-2-vulnerable",
+      "language": "python",
+      "actual": "UNSAFE_DESERIALIZATION",
+      "predicted": "INSECURE_CONFIGURATION",
+      "code": "obj = marshal.loads(payload)"
+    },
+    {
+      "sample_id": "unsafe_deserialization-2-safe",
+      "language": "python",
+      "actual": "SAFE",
+      "predicted": "INSECURE_CONFIGURATION",
+      "code": "obj = json.loads(payload)"
+    },
+    {
+      "sample_id": "weak_cryptography-1-vulnerable",
+      "language": "javascript",
+      "actual": "WEAK_CRYPTOGRAPHY",
+      "predicted": "SAFE",
+      "code": "const hash = crypto.createHash(\"sha1\").update(data);"
+    },
+    {
+      "sample_id": "ssrf-2-vulnerable",
+      "language": "typescript",
+      "actual": "SSRF",
+      "predicted": "UNSAFE_EVAL",
+      "code": "const endpoint = req.body.endpoint;\naxios.get(endpoint);"
+    }
+  ],
+  "feature_associations": [],
+  "training_history": []
+}

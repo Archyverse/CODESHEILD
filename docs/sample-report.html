@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>CodeShield report</title><style>body{font:16px system-ui;max-width:960px;margin:40px auto;padding:20px;color:#17233d}article{border-top:1px solid #ccc;padding:20px 0}pre{white-space:pre-wrap;background:#f1f5f9;padding:16px}h1,h2{color:#324eca}</style><h1>CodeShield · Scan report</h1><p>Score: 1/100 · ML: rules_only_fallback</p><p>Educational static analysis; this report does not guarantee secure code. Rules use limited same-file heuristics. Model confidence is not a calibrated probability. Score: 100 minus severity weights (25/15/7/3) times final confidence, capped at 30 per rule. Review findings manually. Full source is deleted after processing; evidence snippets remain.</p><pre>{
+  &quot;id&quot;: &quot;eb655016-09be-46ba-8b3b-9bab5c821b9d&quot;,
+  &quot;created_at&quot;: &quot;2026-09-23T07:07:35.052755+00:00&quot;,
+  &quot;project_id&quot;: &quot;32bfaa76-1987-40d5-a1d0-80c5500b3559&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;scan_mode&quot;: &quot;hybrid&quot;,
+  &quot;input_type&quot;: &quot;demo&quot;,
+  &quot;original_filename&quot;: &quot;express_app.js&quot;,
+  &quot;files&quot;: [
+    {
+      &quot;relative_path&quot;: &quot;express_app.js&quot;,
+      &quot;language&quot;: &quot;javascript&quot;,
+      &quot;content_hash&quot;: &quot;7c9122ed7c0a4994bd571c8607d1df9e01e035c9e7a4cb1be82302954a269c0f&quot;,
+      &quot;line_count&quot;: 13
+    },
+    {
+      &quot;relative_path&quot;: &quot;flask_app.py&quot;,
+      &quot;language&quot;: &quot;python&quot;,
+      &quot;content_hash&quot;: &quot;70974016026578b0fd9017e06761b1e43ceeea42f953e4afc88853ba652cf9c8&quot;,
+      &quot;line_count&quot;: 24
+    }
+  ],
+  &quot;detected_languages&quot;: [
+    &quot;javascript&quot;,
+    &quot;python&quot;
+  ],
+  &quot;total_files&quot;: 2,
+  &quot;scanned_files&quot;: 2,
+  &quot;total_lines&quot;: 37,
+  &quot;progress&quot;: 100,
+  &quot;current_stage&quot;: &quot;Complete&quot;,
+  &quot;security_score&quot;: 1,
+  &quot;ml_enabled&quot;: false,
+  &quot;ml_model_version&quot;: null,
+  &quot;ml_status&quot;: &quot;rules_only_fallback&quot;,
+  &quot;error_code&quot;: null,
+  &quot;error_message&quot;: null,
+  &quot;started_at&quot;: &quot;2026-09-23T07:07:35.057686+00:00&quot;,
+  &quot;completed_at&quot;: &quot;2026-09-23T07:07:35.083844+00:00&quot;,
+  &quot;updated_at&quot;: &quot;2026-09-23T07:07:35.084330+00:00&quot;
+}</pre><article><h2>Medium · Debug mode enabled</h2><p>flask_app.py:24 · CWE-489 · open</p><p>Debug behavior may expose sensitive details in deployment.</p><pre>    return &quot;done&quot;
+
+app.run(debug=True)</pre><p>Disable debug mode outside local development.</p><pre>app.run(debug=False)</pre><p>Rule confidence: 0.85 · Model confidence: None · Final: 0.85 · Model: None</p></article><article><h2>High · Hard-coded credential</h2><p>flask_app.py:7 · CWE-798 · open</p><p>A credential-like value is embedded in source.</p><pre>
+app = Flask(__name__)
+API_KEY = &quot;demo_private_token_12345&quot;
+
+@app.get(&quot;/user&quot;)</pre><p>Read credentials from the environment and rotate exposed values.</p><pre>API_KEY = os.environ[&quot;API_KEY&quot;]</pre><p>Rule confidence: 0.85 · Model confidence: None · Final: 0.85 · Model: None</p></article><article><h2>High · Subprocess shell enabled</h2><p>flask_app.py:21 · CWE-78 · open</p><p>shell=True enables shell metacharacter interpretation.</p><pre>def command():
+    value = request.args.get(&quot;command&quot;)
+    subprocess.run(value, shell=True)
+    return &quot;done&quot;
+</pre><p>Use an argument list with shell=False.</p><pre>subprocess.run([&quot;ls&quot;, &quot;-l&quot;], shell=False, check=True)</pre><p>Rule confidence: 0.8 · Model confidence: None · Final: 0.8 · Model: None</p></article><article><h2>Critical · Command built from external input</h2><p>flask_app.py:21 · CWE-78 · open</p><p>External data reaches a command execution API.</p><pre>def command():
+    value = request.args.get(&quot;command&quot;)
+    subprocess.run(value, shell=True)
+    return &quot;done&quot;
+</pre><p>Avoid a shell and use a fixed executable with validated arguments.</p><pre>subprocess.run([&quot;echo&quot;, validated_value], shell=False, check=True)</pre><p>Rule confidence: 0.85 · Model confidence: None · Final: 0.85 · Model: None</p></article><article><h2>High · Dynamic SQL query</h2><p>flask_app.py:15 · CWE-89 · open</p><p>Untrusted or dynamically assembled SQL reaches a database sink.</p><pre>    cursor = connection.cursor()
+    query = f&quot;SELECT * FROM users WHERE id = {user_id}&quot;
+    cursor.execute(query)
+    return str(cursor.fetchall())
+</pre><p>Use parameterized queries; keep SQL structure constant.</p><pre>cursor.execute(&quot;SELECT * FROM users WHERE id = ?&quot;, (user_id,))</pre><p>Rule confidence: 0.85 · Model confidence: None · Final: 0.85 · Model: None</p></article><article><h2>Critical · Command built from external input</h2><p>express_app.js:12 · CWE-78 · open</p><p>External data reaches a command execution API.</p><pre>app.get(&#x27;/command&#x27;, (req, res) =&gt; {
+  const command = req.query.command;
+  exec(command);
+});</pre><p>Avoid a shell and use a fixed executable with validated arguments.</p><pre>subprocess.run([&quot;echo&quot;, validated_value], shell=False, check=True)</pre><p>Rule confidence: 0.85 · Model confidence: None · Final: 0.85 · Model: None</p></article><article><h2>High · Unescaped HTML rendering</h2><p>express_app.js:8 · CWE-79 · open</p><p>External input is inserted into HTML without escaping.</p><pre>  const id = req.query.id;
+  db.query(`SELECT * FROM users WHERE id=${id}`);
+  res.send(req.query.message);
+});
+app.get(&#x27;/command&#x27;, (req, res) =&gt; {</pre><p>Use an auto-escaping template or a text-only DOM property.</p><pre>element.textContent = userText</pre><p>Rule confidence: 0.85 · Model confidence: None · Final: 0.85 · Model: None</p></article><article><h2>High · Dynamic SQL query</h2><p>express_app.js:7 · CWE-89 · open</p><p>Untrusted or dynamically assembled SQL reaches a database sink.</p><pre>app.get(&#x27;/users&#x27;, (req, res) =&gt; {
+  const id = req.query.id;
+  db.query(`SELECT * FROM users WHERE id=${id}`);
+  res.send(req.query.message);
+});</pre><p>Use parameterized queries; keep SQL structure constant.</p><pre>cursor.execute(&quot;SELECT * FROM users WHERE id = ?&quot;, (user_id,))</pre><p>Rule confidence: 0.85 · Model confidence: None · Final: 0.85 · Model: None</p></article></html>

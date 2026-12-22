@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "id": "bert-tiny",
+  "name": "BERT Tiny (fine-tuned)",
+  "family": "Transformer",
+  "created_at": "2026-09-23T16:36:54.919232+00:00",
+  "seed": 42,
+  "dataset": {
+    "fingerprint": "9c848eb84f5c89a6b2c4af75da4fb0fbff93615035f7d40fde248ee93bae593b",
+    "total_records": 88,
+    "group_count": 44,
+    "splits": {
+      "train": 44,
+      "validation": 22,
+      "test": 22
+    },
+    "labels": {
+      "SQL_INJECTION": 4,
+      "SAFE": 44,
+      "XSS": 4,
+      "COMMAND_INJECTION": 4,
+      "PATH_TRAVERSAL": 4,
+      "HARDCODED_SECRET": 4,
+      "UNSAFE_EVAL": 4,
+      "UNSAFE_DESERIALIZATION": 4,
+      "WEAK_CRYPTOGRAPHY": 4,
+      "INSECURE_RANDOMNESS": 4,
+      "SSRF": 4,
+      "INSECURE_CONFIGURATION": 4
+    },
+    "languages": {
+      "python": 46,
+      "javascript": 24,
+      "typescript": 16,
+      "json": 2
+    },
+    "sources": [
+      "curated_pair"
+    ],
+    "licenses": [
+      "MIT"
+    ],
+    "fixture_only": true,
+    "median_characters": 40.0
+  },
+  "validation_macro_f1": 0.05833333333333333,
+  "test_metrics": {
+    "accuracy": 0.045454545454545456,
+    "macro_precision": 0.008333333333333333,
+    "macro_recall": 0.08333333333333333,
+    "macro_f1": 0.015151515151515152,
+    "per_class": {
+      "SAFE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 11.0
+      },
+      "SQL_INJECTION": {
+        "precision": 0.1,
+        "recall": 1.0,
+        "f1-score": 0.18181818181818182,
+        "support": 1.0
+      },
+      "XSS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "COMMAND_INJECTION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "PATH_TRAVERSAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "HARDCODED_SECRET": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "UNSAFE_EVAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "UNSAFE_DESERIALIZATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "WEAK_CRYPTOGRAPHY": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "INSECURE_RANDOMNESS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "SSRF": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "INSECURE_CONFIGURATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        5,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "label_order": [
+      "SAFE",
+      "SQL_INJECTION",
+      "XSS",
+      "COMMAND_INJECTION",
+      "PATH_TRAVERSAL",
+      "HARDCODED_SECRET",
+      "UNSAFE_EVAL",
+      "UNSAFE_DESERIALIZATION",
+      "WEAK_CRYPTOGRAPHY",
+      "INSECURE_RANDOMNESS",
+      "SSRF",
+      "INSECURE_CONFIGURATION"
+    ],
+    "binary": {
+      "SAFE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 11.0
+      },
+      "VULNERABLE": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 11.0
+      },
+      "accuracy": 0.5,
+      "macro avg": {
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1-score": 0.3333333333333333,
+        "support": 22.0
+      },
+      "weighted avg": {
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1-score": 0.3333333333333333,
+        "support": 22.0
+      }
+    },
+    "false_positive_rate": 1.0,
+    "sample_count": 22
+  },
+  "training_seconds": 1.134,
+  "model_size_bytes": 17560313,
+  "mean_latency_ms": 1.1290643147235229,
+  "p95_latency_ms": 1.902529498329386,
+  "errors": [
+    {
+      "sample_id": "sql_injection-2-safe",
+      "language": "typescript",
+      "actual": "SAFE",
+      "predicted": "SQL_INJECTION",
+      "code": "connection.execute(\"DELETE FROM subscribers WHERE email=?\", [req.body.email]);"
+    },
+    {
+      "sample_id": "xss-3-vulnerable",
+      "language": "javascript",
+      "actual": "XSS",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "document.write(location.hash);"
+    },
+    {
+      "sample_id": "xss-3-safe",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "SQL_INJECTION",
+      "code": "document.body.textContent = location.hash;"
+    },
+    {
+      "sample_id": "command_injection-1-vulnerable",
+      "language": "javascript",
+      "actual": "COMMAND_INJECTION",
+      "predicted": "SQL_INJECTION",
+      "code": "const cmd = req.body.command;\nexec(cmd);"
+    },
+    {
+      "sample_id": "command_injection-1-safe",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "execFile(\"echo\", [req.body.text]);"
+    },
+    {
+      "sample_id": "path_traversal-1-vulnerable",
+      "language": "javascript",
+      "actual": "PATH_TRAVERSAL",
+      "predicted": "SQL_INJECTION",
+      "code": "const file = req.query.file;\nreadFile(file, callback);"
+    },
+    {
+      "sample_id": "path_traversal-1-safe",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "readFile(\"public/index.html\", callback);"
+    },
+    {
+      "sample_id": "hardcoded_secret-1-vulnerable",
+      "language": "javascript",
+      "actual": "HARDCODED_SECRET",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "const password = \"P@ssword7823\";"
+    },
+    {
+      "sample_id": "hardcoded_secret-1-safe",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "SQL_INJECTION",
+      "code": "const password = process.env.DB_PASSWORD;"
+    },
+    {
+      "sample_id": "unsafe_eval-1-vulnerable",
+      "language": "javascript",
+      "actual": "UNSAFE_EVAL",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "eval(req.body.script);"
+    },
+    {
+      "sample_id": "unsafe_eval-1-safe",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "JSON.parse(req.body.document);"
+    },
+    {
+      "sample_id": "unsafe_deserialization-2-vulnerable",
+      "language": "python",
+      "actual": "UNSAFE_DESERIALIZATION",
+      "predicted": "SQL_INJECTION",
+      "code": "obj = marshal.loads(payload)"
+    },
+    {
+      "sample_id": "unsafe_deserialization-2-safe",
+      "language": "python",
+      "actual": "SAFE",
+      "predicted": "SQL_INJECTION",
+      "code": "obj = json.loads(payload)"
+    },
+    {
+      "sample_id": "weak_cryptography-1-vulnerable",
+      "language": "javascript",
+      "actual": "WEAK_CRYPTOGRAPHY",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "const hash = crypto.createHash(\"sha1\").update(data);"
+    },
+    {
+      "sample_id": "weak_cryptography-1-safe",
+      "language": "javascript",
+      "actual": "SAFE",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "const hash = crypto.createHash(\"sha256\").update(data);"
+    },
+    {
+      "sample_id": "insecure_randomness-0-vulnerable",
+      "language": "python",
+      "actual": "INSECURE_RANDOMNESS",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "token = str(random.randint(1000,9999))"
+    },
+    {
+      "sample_id": "insecure_randomness-0-safe",
+      "language": "python",
+      "actual": "SAFE",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "token = secrets.token_urlsafe(32)"
+    },
+    {
+      "sample_id": "ssrf-2-vulnerable",
+      "language": "typescript",
+      "actual": "SSRF",
+      "predicted": "SQL_INJECTION",
+      "code": "const endpoint = req.body.endpoint;\naxios.get(endpoint);"
+    },
+    {
+      "sample_id": "ssrf-2-safe",
+      "language": "typescript",
+      "actual": "SAFE",
+      "predicted": "SQL_INJECTION",
+      "code": "axios.get(\"https://trusted.example/feed\");"
+    },
+    {
+      "sample_id": "insecure_configuration-2-vulnerable",
+      "language": "python",
+      "actual": "INSECURE_CONFIGURATION",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "allow_origins = [\"*\"]"
+    },
+    {
+      "sample_id": "insecure_configuration-2-safe",
+      "language": "python",
+      "actual": "SAFE",
+      "predicted": "PATH_TRAVERSAL",
+      "code": "allow_origins = [\"https://campus.example\"]"
+    }
+  ],
+  "feature_associations": [],
+  "training_history": [
+    {
+      "epoch": 1.0,
+      "validation_loss": 2.4864273071289062,
+      "validation_macro_f1": 0.013888888888888888
+    },
+    {
+      "epoch": 2.0,
+      "validation_loss": 2.483100414276123,
+      "validation_macro_f1": 0.016666666666666666
+    },
+    {
+      "epoch": 3.0,
+      "validation_loss": 2.4788472652435303,
+      "validation_macro_f1": 0.05833333333333333
+    },
+    {
+      "epoch": 4.0,
+      "validation_loss": 2.475848913192749,
+      "validation_macro_f1": 0.05000000000000001
+    },
+    {
+      "epoch": 5.0,
+      "validation_loss": 2.4712769985198975,
+      "validation_macro_f1": 0.05185185185185185
+    }
+  ],
+  "selected_parameters": {
+    "backbone": "prajjwal1/bert-tiny",
+    "resolved_revision": "6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837",
+    "learning_rate": 0.0001,
+    "encoder_frozen": false,
+    "parameter_count": 4387468,
+    "trainable_parameters": 4387468
+  }
+}

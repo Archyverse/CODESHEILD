@@ -1,0 +1,5 @@
+{
+  "bert-tiny": {"backbone": "prajjwal1/bert-tiny", "name": "BERT Tiny", "description": "Small general-language encoder for CPU-friendly transfer-learning experiments; not pretrained specifically on code.", "recommended_epochs": 8},
+  "distilbert": {"backbone": "distilbert/distilbert-base-uncased", "name": "DistilBERT", "description": "Distilled general-language encoder; compare its efficiency against code-specific pretraining.", "recommended_epochs": 3},
+  "codebert": {"backbone": "microsoft/codebert-base", "name": "CodeBERT", "description": "Code-pretrained encoder. Prefer a separate GPU training environment.", "recommended_epochs": 3}
+}

@@ -1,0 +1,16 @@
+{
+  "model_version": "crossvul-logistic-v1",
+  "task": "binary",
+  "labels": [
+    "SAFE",
+    "VULNERABLE"
+  ],
+  "dataset_fingerprint": "e7734382887ac31ef1dd27a27d144e277c1b569df88d04e76ab94d8aaad9d19c",
+  "metrics": {
+    "test_macro_f1": 0.5948242708449638,
+    "test_false_positive_rate": 0.4295774647887324,
+    "test_sample_count": 284
+  },
+  "score_policy": "display_only",
+  "source_report": "crossvul-logistic.json"
+}
